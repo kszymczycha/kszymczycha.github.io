@@ -9,7 +9,6 @@
     var translations = {
         en: {
             skip: 'Skip to content',
-            home: 'Home',
             language: 'Language',
             theme: 'Theme',
             themeLight: 'Light',
@@ -23,7 +22,6 @@
         },
         pl: {
             skip: 'Przejdź do treści',
-            home: 'Strona główna',
             language: 'Język',
             theme: 'Motyw',
             themeLight: 'Jasny',
