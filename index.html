@@ -43,10 +43,18 @@
 
     <header class="site-header" data-header>
         <div class="shell header-inner">
-            <nav class="site-nav" aria-label="Primary">
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
+            <div class="header-start">
+                <a class="home-mark" href="/" aria-label="Home" title="Home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z"></path>
+                    </svg>
+                </a>
+
+                <nav class="site-nav" aria-label="Primary">
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
 
             <div class="header-actions">
                 <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to dark theme">
@@ -148,8 +156,13 @@
     <footer class="site-footer">
         <div class="shell footer-inner">
             <p>© <span data-year>2026</span></p>
-            <a class="footer-top" href="#main">Back to top ↑</a>
         </div>
     </footer>
+
+    <button class="to-top" type="button" data-to-top aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6"></path>
+        </svg>
+    </button>
 </body>
 </html>

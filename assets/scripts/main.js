@@ -52,25 +52,33 @@
     /* Header state -------------------------------------------------------- */
 
     var header = document.querySelector('[data-header]');
+    var toTop = document.querySelector('[data-to-top]');
     var ticking = false;
 
-    function updateHeader() {
+    function updateScrollUI() {
         if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+        if (toTop) toTop.classList.toggle('is-visible', window.scrollY > 240);
         ticking = false;
     }
 
-    if (header) {
-        updateHeader();
-        window.addEventListener(
-            'scroll',
-            function () {
-                if (!ticking) {
-                    window.requestAnimationFrame(updateHeader);
-                    ticking = true;
-                }
-            },
-            { passive: true }
-        );
+    updateScrollUI();
+
+    window.addEventListener(
+        'scroll',
+        function () {
+            if (!ticking) {
+                window.requestAnimationFrame(updateScrollUI);
+                ticking = true;
+            }
+        },
+        { passive: true }
+    );
+
+    if (toTop) {
+        toTop.addEventListener('click', function () {
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
     }
 
     /* Reveal on scroll ---------------------------------------------------- */
