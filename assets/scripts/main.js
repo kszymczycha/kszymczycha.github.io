@@ -3,59 +3,147 @@
 
     var root = document.documentElement;
     var metaDescription = document.getElementById('meta-description');
+    var cvLink = document.querySelector('[data-cv-link]');
+    var themeToggle = document.getElementById('theme-toggle');
+    var contrastToggle = document.getElementById('contrast-toggle');
+    var fontToggle = document.getElementById('font-toggle');
+    var fontPanel = document.getElementById('font-panel');
+    var languageButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
+    var sizeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-size]'));
+    var currentLanguage = 'en';
 
     var translations = {
         en: {
             skip: 'Skip to content',
             role: 'IT Specialist',
+            subtitle: 'IT Specialist // Portfolio',
+            primaryNav: 'Primary',
+            navAbout: 'About',
+            navSkills: 'Skills',
+            navServices: 'Services',
+            navContact: 'Contact',
+            status: 'Available for projects',
+            headline: '<span class="accent">IT</span> Specialist',
+            bio: 'I keep IT infrastructure secure, fast and ready for business — from servers and networks to cloud, cybersecurity and everyday user support.',
+            contactCta: 'Get in touch',
+            cvCta: 'Download CV',
+            visualLabel: 'IT architecture',
+            visualTag: 'Topology',
+            nodeCloud: 'Cloud',
+            nodeNetwork: 'Network',
+            nodeSecurity: 'Security',
+            nodeSupport: 'Support',
+            coreLabel: 'Infrastructure',
+            skillsTitle: 'Key competences',
+            skillsLead: 'The areas I work in every day — infrastructure, networks, security and support.',
+            skill1Title: 'Server administration',
+            skill1Tag1: 'Windows Server',
+            skill1Tag2: 'Linux',
+            skill1Tag3: 'Virtualization',
+            skill1Tag4: 'Cloud',
+            skill2Title: 'Networks & infrastructure',
+            skill2Tag1: 'LAN/WAN',
+            skill2Tag2: 'VPN',
+            skill2Tag3: 'Cisco',
+            skill2Tag4: 'Routing & Switching',
+            skill3Title: 'Cybersecurity',
+            skill3Tag1: 'Audits',
+            skill3Tag2: 'Firewalls',
+            skill3Tag3: 'Backups',
+            skill3Tag4: 'Monitoring',
+            skill4Title: 'IT support & helpdesk',
+            skill4Tag1: 'Troubleshooting',
+            skill4Tag2: 'Hardware',
+            skill4Tag3: 'User support',
+            servicesTitle: 'Services',
+            servicesLead: 'Practical help with the systems your business depends on.',
+            service1Title: 'Technical support',
+            service1Desc: 'Diagnostics, incident resolution and day-to-day user support.',
+            service2Title: 'Infrastructure & cloud',
+            service2Desc: 'Servers, networks and cloud services — from design to maintenance.',
+            service3Title: 'IT security',
+            service3Desc: 'Audits, backups, monitoring and system hardening.',
+            contactKicker: 'Contact',
+            contactTitle: "Let's talk IT.",
+            contactLead: 'Have a project, a rollout or a problem to solve? Write to me.',
+            copyright: '© 2026 Kamil Szymczycha. IT Specialist. All rights reserved.',
             language: 'Language',
-            theme: 'Theme',
-            themeLight: 'Light',
-            themeDark: 'Dark',
-            headline: 'Keeping the systems people rely on <span class="accent-text">running.</span>',
-            lede: "I'm Kamil Szymczycha. I care about software and systems that are fast, readable and quietly reliable.",
-            aboutTitle: 'Calm is a feature.',
-            aboutText: 'Good systems simply work — no drama, clear documentation, and the repetitive parts automated.',
-            contactTitle: 'Say hello.',
-            a11y: 'Accessibility settings',
-            a11yTitle: 'Accessibility',
-            close: 'Close',
             textSize: 'Text size',
             sizeNormal: 'Default',
             sizeLarge: 'Large',
             sizeLargest: 'Largest',
             highContrast: 'High contrast',
-            reduceMotion: 'Reduce motion',
+            themeToDark: 'Switch to dark theme',
+            themeToLight: 'Switch to light theme',
             title: 'Kamil Szymczycha — IT Specialist',
-            metaDescription: 'Kamil Szymczycha — IT Specialist. A small, quiet personal site.'
+            metaDescription: 'Kamil Szymczycha — IT Specialist. Infrastructure, networks, cybersecurity and IT support.'
         },
         pl: {
             skip: 'Przejdź do treści',
             role: 'Specjalista IT',
+            subtitle: 'Specjalista IT // Portfolio',
+            primaryNav: 'Nawigacja główna',
+            navAbout: 'O mnie',
+            navSkills: 'Umiejętności',
+            navServices: 'Usługi',
+            navContact: 'Kontakt',
+            status: 'Dostępny do projektów',
+            headline: '<span>Specjalista</span> <span class="accent">IT</span>',
+            bio: 'Dbam o to, żeby infrastruktura IT była bezpieczna, szybka i gotowa na biznes — od serwerów i sieci po chmurę, cyberbezpieczeństwo i codzienne wsparcie użytkowników.',
+            contactCta: 'Skontaktuj się',
+            cvCta: 'Pobierz CV',
+            visualLabel: 'Architektura IT',
+            visualTag: 'Topologia',
+            nodeCloud: 'Chmura',
+            nodeNetwork: 'Sieć',
+            nodeSecurity: 'Bezpieczeństwo',
+            nodeSupport: 'Wsparcie',
+            coreLabel: 'Infrastruktura',
+            skillsTitle: 'Kluczowe kompetencje',
+            skillsLead: 'Obszary, w których pracuję na co dzień — infrastruktura, sieci, bezpieczeństwo i wsparcie.',
+            skill1Title: 'Administracja serwerami',
+            skill1Tag1: 'Windows Server',
+            skill1Tag2: 'Linux',
+            skill1Tag3: 'Wirtualizacja',
+            skill1Tag4: 'Chmura',
+            skill2Title: 'Sieci i infrastruktura',
+            skill2Tag1: 'LAN/WAN',
+            skill2Tag2: 'VPN',
+            skill2Tag3: 'Cisco',
+            skill2Tag4: 'Routing & Switching',
+            skill3Title: 'Cyberbezpieczeństwo',
+            skill3Tag1: 'Audyty',
+            skill3Tag2: 'Zapory sieciowe',
+            skill3Tag3: 'Backupy',
+            skill3Tag4: 'Monitoring',
+            skill4Title: 'Wsparcie IT & Helpdesk',
+            skill4Tag1: 'Rozwiązywanie problemów',
+            skill4Tag2: 'Hardware',
+            skill4Tag3: 'Wsparcie użytkowników',
+            servicesTitle: 'Usługi',
+            servicesLead: 'Konkretne wsparcie dla systemów, na których opiera się Twój biznes.',
+            service1Title: 'Wsparcie techniczne',
+            service1Desc: 'Diagnostyka, usuwanie awarii i codzienne wsparcie użytkowników.',
+            service2Title: 'Infrastruktura i chmura',
+            service2Desc: 'Serwery, sieci i usługi chmurowe — od projektu po utrzymanie.',
+            service3Title: 'Bezpieczeństwo IT',
+            service3Desc: 'Audyty, kopie zapasowe, monitoring i utwardzanie systemów.',
+            contactKicker: 'Kontakt',
+            contactTitle: 'Porozmawiajmy o IT.',
+            contactLead: 'Masz projekt, wdrożenie albo problem do rozwiązania? Napisz do mnie.',
+            copyright: '© 2026 Kamil Szymczycha. Specjalista IT. Wszystkie prawa zastrzeżone.',
             language: 'Język',
-            theme: 'Motyw',
-            themeLight: 'Jasny',
-            themeDark: 'Ciemny',
-            headline: 'Systemy, na których można <span class="accent-text">polegać.</span>',
-            lede: 'Jestem Kamil Szymczycha. Zależy mi na oprogramowaniu i systemach szybkich, czytelnych i dyskretnie niezawodnych.',
-            aboutTitle: 'Spokój to funkcja.',
-            aboutText: 'Dobre systemy po prostu działają — bez dramatu, z jasną dokumentacją i zautomatyzowanymi powtórzeniami.',
-            contactTitle: 'Napisz do mnie.',
-            a11y: 'Ustawienia dostępności',
-            a11yTitle: 'Dostępność',
-            close: 'Zamknij',
             textSize: 'Rozmiar tekstu',
             sizeNormal: 'Domyślny',
             sizeLarge: 'Większy',
             sizeLargest: 'Największy',
             highContrast: 'Wysoki kontrast',
-            reduceMotion: 'Ogranicz ruch',
+            themeToDark: 'Przełącz na ciemny motyw',
+            themeToLight: 'Przełącz na jasny motyw',
             title: 'Kamil Szymczycha — Specjalista IT',
-            metaDescription: 'Kamil Szymczycha — Specjalista IT. Osobista, spokojna strona.'
+            metaDescription: 'Kamil Szymczycha — Specjalista IT. Infrastruktura, sieci, cyberbezpieczeństwo i wsparcie IT.'
         }
     };
-
-    var currentLanguage = 'en';
 
     function dictionary() {
         return translations[currentLanguage] || translations.en;
@@ -77,8 +165,6 @@
         }
     }
 
-    /* Language ------------------------------------------------------------ */
-
     function getInitialLanguage() {
         var saved = storageGet('lang');
         if (saved === 'en' || saved === 'pl') return saved;
@@ -87,12 +173,13 @@
         return browserLanguage.indexOf('pl') === 0 ? 'pl' : 'en';
     }
 
-    function updateThemeTrigger() {
-        var value = document.querySelector('[data-theme-current]');
-        if (!value) return;
+    function updateThemeLabel() {
+        if (!themeToggle) return;
 
-        var dict = dictionary();
-        value.textContent = root.dataset.theme === 'dark' ? dict.themeDark : dict.themeLight;
+        themeToggle.setAttribute(
+            'aria-label',
+            root.dataset.theme === 'dark' ? dictionary().themeToLight : dictionary().themeToDark
+        );
     }
 
     function applyLanguage(language) {
@@ -117,57 +204,65 @@
             }
         });
 
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (element) {
+            var key = element.getAttribute('data-i18n-aria');
+            if (typeof dict[key] === 'string') {
+                element.setAttribute('aria-label', dict[key]);
+            }
+        });
+
         if (metaDescription) {
             metaDescription.setAttribute('content', dict.metaDescription);
         }
 
         document.title = dict.title;
 
-        var languageValue = document.querySelector('[data-lang-current]');
-        if (languageValue) {
-            languageValue.textContent = language === 'pl' ? 'PL' : 'EN';
-        }
-
-        document.querySelectorAll('[data-lang-option]').forEach(function (option) {
-            option.setAttribute(
-                'aria-checked',
-                String(option.getAttribute('data-lang-option') === language)
+        languageButtons.forEach(function (button) {
+            button.setAttribute(
+                'aria-pressed',
+                String(button.getAttribute('data-lang') === language)
             );
         });
 
-        updateThemeTrigger();
+        if (cvLink) {
+            cvLink.setAttribute(
+                'href',
+                language === 'pl'
+                    ? 'assets/cv/Kamil-Szymczycha-CV-PL.pdf'
+                    : 'assets/cv/Kamil-Szymczycha-CV-EN.pdf'
+            );
+        }
+
+        updateThemeLabel();
     }
 
     function applyTheme(theme, persist) {
         var nextTheme = theme === 'dark' ? 'dark' : 'light';
 
         root.dataset.theme = nextTheme;
-
-        document.querySelectorAll('[data-theme-option]').forEach(function (option) {
-            option.setAttribute(
-                'aria-checked',
-                String(option.getAttribute('data-theme-option') === nextTheme)
-            );
-        });
-
-        updateThemeTrigger();
+        updateThemeLabel();
 
         var themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) {
-            themeColor.setAttribute('content', nextTheme === 'dark' ? '#1f1f1f' : '#ffffff');
+            themeColor.setAttribute('content', nextTheme === 'dark' ? '#0d1117' : '#eef4fb');
         }
 
         if (persist) storageSet('theme', nextTheme);
     }
 
-    applyLanguage(getInitialLanguage());
-    applyTheme(root.dataset.theme, false);
+    function applyContrast(isHigh, persist) {
+        if (isHigh) {
+            root.dataset.contrast = 'high';
+        } else {
+            delete root.dataset.contrast;
+        }
 
-    /* Accessibility settings ---------------------------------------------- */
+        if (contrastToggle) {
+            contrastToggle.setAttribute('aria-pressed', String(Boolean(isHigh)));
+        }
 
-    var sizeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-size]'));
-    var contrastToggle = document.getElementById('contrast-toggle');
-    var motionToggle = document.getElementById('motion-toggle');
+        if (persist) storageSet('a11y-contrast', isHigh ? 'high' : 'normal');
+    }
 
     function applyFontSize(size, persist) {
         var value = size === 'large' || size === 'xlarge' ? size : 'normal';
@@ -185,31 +280,63 @@
         if (persist) storageSet('a11y-font', value);
     }
 
-    function applyContrast(isHigh, persist) {
-        if (isHigh) {
-            root.dataset.contrast = 'high';
-        } else {
-            delete root.dataset.contrast;
-        }
-
-        if (contrastToggle) contrastToggle.checked = Boolean(isHigh);
-        if (persist) storageSet('a11y-contrast', isHigh ? 'high' : 'normal');
-    }
-
-    function applyMotion(isReduced, persist) {
-        if (isReduced) {
-            root.dataset.motion = 'reduced';
-        } else {
-            delete root.dataset.motion;
-        }
-
-        if (motionToggle) motionToggle.checked = Boolean(isReduced);
-        if (persist) storageSet('a11y-motion', isReduced ? 'reduced' : 'normal');
-    }
-
-    applyFontSize(root.dataset.fontSize || 'normal', false);
+    applyLanguage(getInitialLanguage());
+    applyTheme(root.dataset.theme, false);
     applyContrast(root.dataset.contrast === 'high', false);
-    applyMotion(root.dataset.motion === 'reduced', false);
+    applyFontSize(root.dataset.fontSize || 'normal', false);
+
+    languageButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var language = button.getAttribute('data-lang') === 'pl' ? 'pl' : 'en';
+            applyLanguage(language);
+            storageSet('lang', language);
+        });
+    });
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+            var nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme, true);
+        });
+    }
+
+    if (contrastToggle) {
+        contrastToggle.addEventListener('click', function () {
+            var isHigh = contrastToggle.getAttribute('aria-pressed') !== 'true';
+            applyContrast(isHigh, true);
+        });
+    }
+
+    function closeFontPanel(focusToggle) {
+        if (!fontPanel || fontPanel.hidden) return;
+
+        fontPanel.hidden = true;
+        fontToggle.setAttribute('aria-expanded', 'false');
+
+        if (focusToggle) fontToggle.focus();
+    }
+
+    function openFontPanel() {
+        if (!fontPanel) return;
+
+        fontPanel.hidden = false;
+        fontToggle.setAttribute('aria-expanded', 'true');
+
+        var selected = fontPanel.querySelector('[data-size][aria-pressed="true"]') ||
+            fontPanel.querySelector('[data-size]');
+
+        if (selected) selected.focus();
+    }
+
+    if (fontToggle) {
+        fontToggle.addEventListener('click', function () {
+            if (fontPanel.hidden) {
+                openFontPanel();
+            } else {
+                closeFontPanel(false);
+            }
+        });
+    }
 
     sizeButtons.forEach(function (button) {
         button.addEventListener('click', function () {
@@ -217,211 +344,20 @@
         });
     });
 
-    if (contrastToggle) {
-        contrastToggle.addEventListener('change', function () {
-            applyContrast(contrastToggle.checked, true);
-        });
-    }
-
-    if (motionToggle) {
-        motionToggle.addEventListener('change', function () {
-            applyMotion(motionToggle.checked, true);
-        });
-    }
-
-    /* Dropdowns ----------------------------------------------------------- */
-
-    var dropdowns = Array.prototype.slice.call(document.querySelectorAll('[data-dropdown]'));
-    var activeDropdown = null;
-
-    var a11yToggle = document.getElementById('a11y-toggle');
-    var a11yPanel = document.getElementById('a11y-panel');
-    var a11yClose = document.getElementById('a11y-close');
-
-    function closeA11yPanel(focusToggle) {
-        if (!a11yPanel || a11yPanel.hidden) return;
-
-        a11yPanel.hidden = true;
-        a11yToggle.setAttribute('aria-expanded', 'false');
-
-        if (focusToggle) a11yToggle.focus();
-    }
-
-    function openA11yPanel() {
-        if (!a11yPanel) return;
-
-        if (activeDropdown) closeDropdown(activeDropdown, false);
-
-        a11yPanel.hidden = false;
-        a11yToggle.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeDropdown(dropdown, focusTrigger) {
-        if (!dropdown) return;
-
-        var trigger = dropdown.querySelector('.trigger');
-        var menu = dropdown.querySelector('.menu');
-
-        menu.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
-
-        if (activeDropdown === dropdown) activeDropdown = null;
-        if (focusTrigger) trigger.focus();
-    }
-
-    function openDropdown(dropdown) {
-        var trigger = dropdown.querySelector('.trigger');
-        var menu = dropdown.querySelector('.menu');
-
-        if (activeDropdown && activeDropdown !== dropdown) {
-            closeDropdown(activeDropdown, false);
-        }
-
-        closeA11yPanel(false);
-
-        menu.hidden = false;
-        trigger.setAttribute('aria-expanded', 'true');
-        activeDropdown = dropdown;
-
-        var selected = menu.querySelector('[role="menuitemradio"][aria-checked="true"]') ||
-            menu.querySelector('[role="menuitemradio"]');
-
-        if (selected) selected.focus();
-    }
-
-    dropdowns.forEach(function (dropdown) {
-        var trigger = dropdown.querySelector('.trigger');
-        var menu = dropdown.querySelector('.menu');
-        var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitemradio"]'));
-
-        trigger.addEventListener('click', function () {
-            if (activeDropdown === dropdown) {
-                closeDropdown(dropdown, true);
-            } else {
-                openDropdown(dropdown);
-            }
-        });
-
-        trigger.addEventListener('keydown', function (event) {
-            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                event.preventDefault();
-                openDropdown(dropdown);
-            }
-        });
-
-        menu.addEventListener('keydown', function (event) {
-            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-
-            event.preventDefault();
-
-            var currentIndex = items.indexOf(document.activeElement);
-            var nextIndex = 0;
-
-            if (event.key === 'End') {
-                nextIndex = items.length - 1;
-            } else if (event.key === 'ArrowDown') {
-                nextIndex = (currentIndex + 1) % items.length;
-            } else if (event.key === 'ArrowUp') {
-                nextIndex = (currentIndex - 1 + items.length) % items.length;
-            }
-
-            if (items[nextIndex]) items[nextIndex].focus();
-        });
-
-        menu.querySelectorAll('[data-lang-option]').forEach(function (option) {
-            option.addEventListener('click', function () {
-                var language = option.getAttribute('data-lang-option');
-                applyLanguage(language);
-                storageSet('lang', language);
-                closeDropdown(dropdown, true);
-            });
-        });
-
-        menu.querySelectorAll('[data-theme-option]').forEach(function (option) {
-            option.addEventListener('click', function () {
-                var theme = option.getAttribute('data-theme-option');
-                applyTheme(theme, true);
-                closeDropdown(dropdown, true);
-            });
-        });
-    });
-
-    if (a11yToggle) {
-        a11yToggle.addEventListener('click', function () {
-            if (a11yPanel.hidden) {
-                openA11yPanel();
-            } else {
-                closeA11yPanel(false);
-            }
-        });
-    }
-
-    if (a11yClose) {
-        a11yClose.addEventListener('click', function () {
-            closeA11yPanel(true);
-        });
-    }
-
-    document.addEventListener('focusin', function (event) {
-        if (activeDropdown && !activeDropdown.contains(event.target)) {
-            closeDropdown(activeDropdown, false);
-        }
-    });
-
     document.addEventListener('click', function (event) {
-        if (activeDropdown && !activeDropdown.contains(event.target)) {
-            closeDropdown(activeDropdown, false);
-        }
-
-        if (a11yPanel && !a11yPanel.hidden &&
-            !a11yPanel.contains(event.target) &&
-            !a11yToggle.contains(event.target)) {
-            closeA11yPanel(false);
+        if (fontPanel && !fontPanel.hidden &&
+            !fontPanel.contains(event.target) &&
+            !fontToggle.contains(event.target)) {
+            closeFontPanel(false);
         }
     });
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
 
-        if (activeDropdown) {
-            var dropdown = activeDropdown;
-            closeDropdown(dropdown, true);
-            event.preventDefault();
-        } else if (a11yPanel && !a11yPanel.hidden) {
-            closeA11yPanel(true);
+        if (fontPanel && !fontPanel.hidden) {
+            closeFontPanel(true);
             event.preventDefault();
         }
     });
-
-    /* Reveal on load ------------------------------------------------------ */
-
-    var revealItems = document.querySelectorAll('.reveal');
-    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!('IntersectionObserver' in window) || prefersReducedMotion) {
-        revealItems.forEach(function (item) {
-            item.classList.add('is-visible');
-        });
-    } else {
-        var observer = new IntersectionObserver(
-            function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            { rootMargin: '0px 0px -5% 0px', threshold: 0.05 }
-        );
-
-        revealItems.forEach(function (item) {
-            observer.observe(item);
-        });
-    }
-
-    /* Footer year --------------------------------------------------------- */
-
-    var year = document.querySelector('[data-year]');
-    if (year) year.textContent = String(new Date().getFullYear());
 })();

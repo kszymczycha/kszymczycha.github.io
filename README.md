@@ -1,26 +1,31 @@
-# My personal website
+# Kamil Szymczycha — IT Specialist
 
-### [kszymczycha.github.io](https://kszymczycha.github.io/)
+A light, single-page portfolio built as a Windows 11–style Fluent app window.
+Plain HTML, CSS and JavaScript — no build step, no dependencies.
 
-A very small, one-screen personal site for an IT specialist, with a
-Fluent-inspired design — built with plain HTML, CSS and a little JavaScript.
-No build step, no dependencies.
+**Features**
 
-The layout fits a single viewport by default, with a bilingual PL/EN interface,
-custom azure language and theme menus, and accessibility settings for text size,
-high contrast and reduced motion. Markup is WCAG 2.1-oriented and tested with
-axe-core.
+- Desktop-style Mica/Acrylic window, azure accents, soft elevation and rounded surfaces
+- Two-column hero with a custom inline IT topology illustration
+- Four competence cards, a services list and a contact footer
+- PL/EN language switch with persisted preference
+- Light/dark theme toggle
+- High-contrast mode and adjustable text size (`Aa`)
+- Responsive layout for desktop, tablet and mobile
+- WCAG 2.1-oriented semantics, focus states and reduced-motion support
+- Downloadable EN/PL CV profile sheets
 
 **Contents**
 
 - `index.html` — the page
-- `assets/styles/main.css` — design tokens, one-screen layout, themes, contrast
-- `assets/scripts/main.js` — custom menus, language, accessibility settings
+- `assets/styles/main.css` — Fluent design tokens, layout and themes
+- `assets/scripts/main.js` — language, theme, contrast, text size
+- `assets/cv/` — generated EN/PL CV PDFs
 - `assets/fonts/` — self-hosted Inter variable font
-- `assets/icons/` — minimal favicons
+- `assets/icons/` — favicons
 - `assets/images/og.png` — social preview image
 
-**Local preview**
+## Local preview
 
 ```bash
 python3 -m http.server 8000
