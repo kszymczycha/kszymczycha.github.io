@@ -2,8 +2,8 @@
 
 ### [kszymczycha.github.io](https://kszymczycha.github.io/)
 
-A small, static personal site — built with plain HTML, CSS and a little
-JavaScript. No build step, no dependencies.
+A small, static personal site with a Fluent-inspired design — built with plain
+HTML, CSS and a little JavaScript. No build step, no dependencies.
 
 **Contents**
 
