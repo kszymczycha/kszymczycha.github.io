@@ -116,7 +116,6 @@ body {
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
     transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
 }
 
@@ -241,9 +240,7 @@ button {
     line-height: 1.2;
     letter-spacing: -0.03em;
     text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: break-word;
 }
 
 .brand-role {
@@ -301,6 +298,8 @@ button {
 .control-group button[aria-pressed='true'] {
     background: var(--ink);
     color: var(--bg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .control-group button:disabled {
@@ -387,6 +386,7 @@ button {
 .hero-card {
     position: relative;
     z-index: 2;
+    min-width: 0;
     max-width: 980px;
     padding: clamp(28px, 4.5vw, 64px);
     border: 4px solid var(--card-border);
@@ -412,11 +412,13 @@ button {
     line-height: 0.98;
     letter-spacing: -0.045em;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
     text-wrap: balance;
 }
 
 .tagline {
     display: inline-block;
+    max-width: 100%;
     margin-top: clamp(18px, 2.6vw, 30px);
     padding: 0.55rem 0.75rem;
     border: 3px solid var(--ink);
