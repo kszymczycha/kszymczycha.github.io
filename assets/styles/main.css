@@ -20,24 +20,46 @@
 :root {
     color-scheme: light;
 
-    --font-display: 'Lexend Mega', 'Inter', sans-serif;
-    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI',
+        'Inter', system-ui, sans-serif;
+    --font-sans: 'Segoe UI Variable Text', 'Segoe UI', 'Inter', system-ui,
+        -apple-system, sans-serif;
 
-    --bg: #FFF388;
-    --ink: #0D1821;
-    --card: #54FFD6;
-    --card-ink: #0D1821;
-    --card-border: #0D1821;
-    --pink: #F8A2A2;
-    --pink-deep: #BA7777;
-    --surface: #FFFFFF;
-    --button-bg: #FFFFFF;
-    --button-ink: #0D1821;
-    --muted: #344966;
-    --shadow: #0D1821;
-    --focus: #0D1821;
-    --radius: 2px;
+    --bg: #f3f6fb;
+    --ink: #242424;
+    --text-2: #616161;
+    --muted: #616161;
 
+    --card: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+    --card-ink: #242424;
+    --card-border: rgba(15, 23, 42, 0.1);
+    --surface: #ffffff;
+    --button-bg: rgba(255, 255, 255, 0.78);
+    --button-ink: #242424;
+    --surface-hover: #f5f5f5;
+    --control-stroke: #8a8a8a;
+    --stroke: rgba(15, 23, 42, 0.12);
+
+    --brand: #0f6cbd;
+    --brand-fill: #0f6cbd;
+    --brand-hover: #115ea3;
+    --brand-soft: #ebf3fc;
+    --brand-border: #cfe4fa;
+    --focus: #0f6cbd;
+
+    --shadow-2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+    --shadow-4: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+    --shadow-8: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+    --shadow-card: 0 0 2px rgba(0, 0, 0, 0.12), 0 24px 48px -20px rgba(15, 35, 70, 0.28);
+
+    --shape-border: rgba(255, 255, 255, 0.65);
+    --shape-shadow: 0 24px 60px -28px rgba(20, 45, 90, 0.4);
+    --shape1: linear-gradient(145deg, #e9f3fd 0%, #c9e2f8 100%);
+    --shape2: linear-gradient(145deg, #ede9fd 0%, #dbd3f8 100%);
+    --shape3: rgba(255, 255, 255, 0.55);
+    --shape4: linear-gradient(145deg, #dff4ff 0%, #c2e7fb 100%);
+
+    --radius: 8px;
     --pad: clamp(16px, 2.5vw, 32px);
     --ease: cubic-bezier(0.33, 0, 0.67, 1);
 }
@@ -45,38 +67,78 @@
 [data-theme='dark'] {
     color-scheme: dark;
 
-    --bg: #0D1821;
-    --ink: #FFF388;
-    --card: #54FFD6;
-    --card-ink: #0D1821;
-    --card-border: #0D1821;
-    --pink: #F8A2A2;
-    --pink-deep: #BA7777;
-    --surface: #101820;
-    --button-bg: #101820;
-    --button-ink: #FFF388;
-    --muted: #A8B4C8;
-    --shadow: #FFF388;
-    --focus: #FFF388;
+    --bg: #141414;
+    --ink: #f5f5f5;
+    --text-2: #adadad;
+    --muted: #adadad;
+
+    --card: linear-gradient(145deg, rgba(48, 48, 48, 0.92), rgba(34, 34, 34, 0.78));
+    --card-ink: #f5f5f5;
+    --card-border: rgba(255, 255, 255, 0.1);
+    --surface: #292929;
+    --button-bg: rgba(255, 255, 255, 0.06);
+    --button-ink: #f5f5f5;
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --control-stroke: #adadad;
+    --stroke: rgba(255, 255, 255, 0.12);
+
+    --brand: #479ef5;
+    --brand-fill: #0f6cbd;
+    --brand-hover: #115ea3;
+    --brand-soft: rgba(71, 158, 245, 0.12);
+    --brand-border: rgba(71, 158, 245, 0.35);
+    --focus: #4cc2ff;
+
+    --shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+    --shadow-8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
+    --shadow-card: 0 0 2px rgba(0, 0, 0, 0.3), 0 28px 56px -24px rgba(0, 0, 0, 0.7);
+
+    --shape-border: rgba(255, 255, 255, 0.12);
+    --shape-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.8);
+    --shape1: linear-gradient(145deg, rgba(71, 158, 245, 0.22), rgba(71, 158, 245, 0.04));
+    --shape2: linear-gradient(145deg, rgba(154, 140, 255, 0.2), rgba(154, 140, 255, 0.04));
+    --shape3: rgba(255, 255, 255, 0.05);
+    --shape4: rgba(96, 205, 255, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
         color-scheme: dark;
 
-        --bg: #0D1821;
-        --ink: #FFF388;
-        --card: #54FFD6;
-        --card-ink: #0D1821;
-        --card-border: #0D1821;
-        --pink: #F8A2A2;
-        --pink-deep: #BA7777;
-        --surface: #101820;
-        --button-bg: #101820;
-        --button-ink: #FFF388;
-        --muted: #A8B4C8;
-        --shadow: #FFF388;
-        --focus: #FFF388;
+        --bg: #141414;
+        --ink: #f5f5f5;
+        --text-2: #adadad;
+        --muted: #adadad;
+
+        --card: linear-gradient(145deg, rgba(48, 48, 48, 0.92), rgba(34, 34, 34, 0.78));
+        --card-ink: #f5f5f5;
+        --card-border: rgba(255, 255, 255, 0.1);
+        --surface: #292929;
+        --button-bg: rgba(255, 255, 255, 0.06);
+        --button-ink: #f5f5f5;
+        --surface-hover: rgba(255, 255, 255, 0.08);
+        --control-stroke: #adadad;
+        --stroke: rgba(255, 255, 255, 0.12);
+
+        --brand: #479ef5;
+        --brand-fill: #0f6cbd;
+        --brand-hover: #115ea3;
+        --brand-soft: rgba(71, 158, 245, 0.12);
+        --brand-border: rgba(71, 158, 245, 0.35);
+        --focus: #4cc2ff;
+
+        --shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
+        --shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+        --shadow-8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
+        --shadow-card: 0 0 2px rgba(0, 0, 0, 0.3), 0 28px 56px -24px rgba(0, 0, 0, 0.7);
+
+        --shape-border: rgba(255, 255, 255, 0.12);
+        --shape-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.8);
+        --shape1: linear-gradient(145deg, rgba(71, 158, 245, 0.22), rgba(71, 158, 245, 0.04));
+        --shape2: linear-gradient(145deg, rgba(154, 140, 255, 0.2), rgba(154, 140, 255, 0.04));
+        --shape3: rgba(255, 255, 255, 0.05);
+        --shape4: rgba(96, 205, 255, 0.12);
     }
 }
 
@@ -112,16 +174,36 @@ body {
     padding: var(--pad);
     display: flex;
     flex-direction: column;
-    background: var(--bg);
+    background:
+        radial-gradient(ellipse 55% 45% at 12% 8%, rgba(15, 108, 189, 0.13), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 92% 12%, rgba(126, 94, 255, 0.11), transparent 62%),
+        linear-gradient(135deg, #f5f8fd 0%, #eef2f8 52%, #f8f6fc 100%);
+    background-attachment: fixed;
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+[data-theme='dark'] body {
+    background:
+        radial-gradient(ellipse 55% 45% at 12% 8%, rgba(71, 158, 245, 0.18), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 92% 12%, rgba(154, 140, 255, 0.14), transparent 62%),
+        linear-gradient(135deg, #101318 0%, #131722 52%, #0f1216 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) body {
+        background:
+            radial-gradient(ellipse 55% 45% at 12% 8%, rgba(71, 158, 245, 0.18), transparent 62%),
+            radial-gradient(ellipse 50% 45% at 92% 12%, rgba(154, 140, 255, 0.14), transparent 62%),
+            linear-gradient(135deg, #101318 0%, #131722 52%, #0f1216 100%);
+    }
 }
 
 ::selection {
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--brand-fill);
+    color: #ffffff;
 }
 
 h1,
@@ -145,8 +227,8 @@ button {
 }
 
 :focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 4px;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -168,15 +250,14 @@ button {
     left: 12px;
     z-index: 100;
     padding: 10px 14px;
-    border: 3px solid var(--ink);
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-ink);
-    box-shadow: 4px 4px 0 var(--shadow);
-    font-family: var(--font-display);
+    border: 3px solid transparent;
+    border-radius: 8px;
+    background: var(--brand-fill);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), var(--shadow-2);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
+    font-weight: 600;
     transform: translateY(-200%);
     transition: transform 0.15s var(--ease);
 }
@@ -218,14 +299,14 @@ button {
     width: 48px;
     height: 48px;
     flex: none;
-    border: 3px solid var(--ink);
-    border-radius: var(--radius);
-    background: var(--ink);
-    color: var(--bg);
-    box-shadow: 4px 4px 0 var(--shadow);
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2b88d8 0%, #0f6cbd 58%, #115ea3 100%);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), var(--shadow-2);
     font-family: var(--font-display);
     font-size: 1.35rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
 }
 
@@ -236,10 +317,9 @@ button {
 .brand-name {
     font-family: var(--font-display);
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.2;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
+    letter-spacing: -0.01em;
     overflow-wrap: break-word;
 }
 
@@ -248,9 +328,8 @@ button {
     color: var(--muted);
     font-family: var(--font-sans);
     font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.02em;
 }
 
 .controls {
@@ -263,11 +342,13 @@ button {
 
 .control-group {
     display: inline-flex;
-    border: 3px solid var(--ink);
+    border: 3px solid transparent;
     border-radius: var(--radius);
     background: var(--button-bg);
-    box-shadow: 4px 4px 0 var(--shadow);
+    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
     overflow: hidden;
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
 }
 
 .control-group button {
@@ -277,34 +358,47 @@ button {
     border: 0;
     background: transparent;
     color: var(--button-ink);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
-    text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.12s var(--ease), color 0.12s var(--ease);
+    transition: background-color 0.15s var(--ease), color 0.15s var(--ease),
+        box-shadow 0.15s var(--ease);
 }
 
 .control-group button + button {
-    border-left: 3px solid var(--ink);
+    border-left: 3px solid transparent;
+    box-shadow: inset 1px 0 0 var(--control-stroke);
 }
 
 .control-group button:hover:not(:disabled) {
-    background: var(--bg);
+    background: var(--surface-hover);
     color: var(--ink);
 }
 
 .control-group button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--bg);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background: var(--brand-fill);
+    color: #ffffff;
+    box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.control-group button[aria-pressed='true']:hover {
+    background: var(--brand-hover);
 }
 
 .control-group button:disabled {
-    opacity: 0.38;
+    opacity: 0.4;
     cursor: not-allowed;
+}
+
+.control-group button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -4px;
+}
+
+.control-group button[aria-pressed='true']:focus-visible {
+    outline-color: #ffffff;
 }
 
 .theme-button {
@@ -313,26 +407,27 @@ button {
     width: 44px;
     height: 46px;
     padding: 0;
-    border: 3px solid var(--ink);
+    border: 3px solid transparent;
     border-radius: var(--radius);
     background: var(--button-bg);
     color: var(--button-ink);
-    box-shadow: 4px 4px 0 var(--shadow);
+    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
     cursor: pointer;
-    transition: background-color 0.12s var(--ease), color 0.12s var(--ease),
-        transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+    transition: background-color 0.15s var(--ease), color 0.15s var(--ease),
+        box-shadow 0.15s var(--ease);
 }
 
 .theme-button:hover {
-    background: var(--bg);
+    background: var(--surface-hover);
     color: var(--ink);
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--shadow);
+    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-4);
 }
 
 .theme-button:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--shadow);
+    background: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
 }
 
 .theme-button svg {
@@ -389,29 +484,32 @@ button {
     min-width: 0;
     max-width: 980px;
     padding: clamp(28px, 4.5vw, 64px);
-    border: 4px solid var(--card-border);
-    border-radius: var(--radius);
+    border: 4px solid transparent;
+    border-radius: 16px;
     background: var(--card);
     color: var(--card-ink);
-    box-shadow: 12px 12px 0 var(--shadow);
+    box-shadow: inset 0 0 0 1px var(--card-border), var(--shadow-card);
+    -webkit-backdrop-filter: blur(30px) saturate(140%);
+    backdrop-filter: blur(30px) saturate(140%);
 }
 
 .greeting {
     font-family: var(--font-display);
     font-size: clamp(0.88rem, 1.5vw, 1.15rem);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
+    color: var(--text-2);
 }
 
 .title {
     margin-top: 0.45rem;
     font-family: var(--font-display);
     font-size: clamp(2.2rem, 5vw, 54px);
-    font-weight: 700;
-    line-height: 0.98;
-    letter-spacing: -0.045em;
-    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
     overflow-wrap: anywhere;
     text-wrap: balance;
 }
@@ -421,17 +519,16 @@ button {
     max-width: 100%;
     margin-top: clamp(18px, 2.6vw, 30px);
     padding: 0.55rem 0.75rem;
-    border: 3px solid var(--ink);
-    border-radius: var(--radius);
-    background: var(--ink);
-    color: var(--bg);
-    box-shadow: 4px 4px 0 var(--card-border);
-    font-family: var(--font-display);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    box-shadow: inset 0 0 0 1px var(--brand-border);
+    font-family: var(--font-sans);
     font-size: clamp(0.58rem, 0.9vw, 0.74rem);
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.4;
-    text-transform: uppercase;
 }
 
 .hero-art {
@@ -443,9 +540,11 @@ button {
 .shape {
     position: absolute;
     display: block;
-    border: 4px solid var(--ink);
+    border: 4px solid transparent;
     border-radius: 50%;
-    box-shadow: 10px 10px 0 var(--shadow);
+    box-shadow: inset 0 0 0 1px var(--shape-border), var(--shape-shadow);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    backdrop-filter: blur(10px) saturate(120%);
 }
 
 .shape--1 {
@@ -453,7 +552,7 @@ button {
     right: 2%;
     width: min(64%, 330px);
     aspect-ratio: 1;
-    background: var(--pink);
+    background: var(--shape1);
 }
 
 .shape--2 {
@@ -461,7 +560,7 @@ button {
     left: 3%;
     width: min(38%, 195px);
     aspect-ratio: 1;
-    background: var(--pink-deep);
+    background: var(--shape2);
 }
 
 .shape--3 {
@@ -469,7 +568,7 @@ button {
     left: 38%;
     width: min(22%, 115px);
     aspect-ratio: 1;
-    background: var(--surface);
+    background: var(--shape3);
 }
 
 .shape--4 {
@@ -477,8 +576,8 @@ button {
     left: 8%;
     width: min(16%, 82px);
     aspect-ratio: 1;
-    background: var(--card);
-    box-shadow: 6px 6px 0 var(--shadow);
+    background: var(--shape4);
+    box-shadow: inset 0 0 0 1px var(--shape-border), 0 16px 36px -20px rgba(20, 45, 90, 0.4);
 }
 
 /* Footer ----------------------------------------------------------------- */
@@ -495,7 +594,7 @@ button {
     color: var(--muted);
     font-family: var(--font-sans);
     font-size: 0.72rem;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 0.01em;
 }
 
@@ -512,18 +611,20 @@ button {
     align-items: center;
     gap: 7px;
     padding: 9px 13px;
-    border: 3px solid var(--ink);
+    border: 3px solid transparent;
     border-radius: var(--radius);
     background: var(--button-bg);
     color: var(--button-ink);
-    box-shadow: 4px 4px 0 var(--shadow);
-    font-family: var(--font-display);
+    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    font-family: var(--font-sans);
     font-size: 0.66rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
-    text-transform: uppercase;
-    transition: background-color 0.12s var(--ease), color 0.12s var(--ease),
-        transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+    letter-spacing: 0.01em;
+    transition: background-color 0.15s var(--ease), color 0.15s var(--ease),
+        box-shadow 0.15s var(--ease);
 }
 
 .social-button svg {
@@ -533,15 +634,14 @@ button {
 }
 
 .social-button:hover {
-    background: var(--bg);
+    background: var(--surface-hover);
     color: var(--ink);
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--shadow);
+    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-4);
 }
 
 .social-button:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--shadow);
+    background: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
 }
 
 /* Responsive ------------------------------------------------------------- */
@@ -568,7 +668,7 @@ button {
     }
 
     .hero-card {
-        box-shadow: 8px 8px 0 var(--shadow);
+        box-shadow: inset 0 0 0 1px var(--card-border), var(--shadow-card);
     }
 
     .page-footer {
@@ -627,7 +727,7 @@ button {
     .hero-card {
         padding: 24px 20px;
         border-width: 3px;
-        box-shadow: 7px 7px 0 var(--shadow);
+        box-shadow: inset 0 0 0 1px var(--card-border), var(--shadow-card);
     }
 
     .title {
