@@ -1,12 +1,4 @@
 @font-face {
-    font-family: 'Lexend Mega';
-    src: url('../fonts/LexendMega.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
     font-family: 'Inter';
     src: url('../fonts/inter-latin-var.woff2') format('woff2');
     font-weight: 100 900;
@@ -37,10 +29,11 @@
     --button-bg: rgba(255, 255, 255, 0.78);
     --button-ink: #242424;
     --surface-hover: #f5f5f5;
-    --control-stroke: #8a8a8a;
+    --control-stroke: #d1d1d1;
     --stroke: rgba(15, 23, 42, 0.12);
 
     --brand: #0f6cbd;
+    --brand-text: #115ea3;
     --brand-fill: #0f6cbd;
     --brand-hover: #115ea3;
     --brand-soft: #ebf3fc;
@@ -50,7 +43,7 @@
     --shadow-2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
     --shadow-4: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
     --shadow-8: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
-    --shadow-card: 0 0 2px rgba(0, 0, 0, 0.12), 0 24px 48px -20px rgba(15, 35, 70, 0.28);
+    --shadow-card: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
 
     --shape-border: rgba(255, 255, 255, 0.65);
     --shape-shadow: 0 24px 60px -28px rgba(20, 45, 90, 0.4);
@@ -59,7 +52,8 @@
     --shape3: rgba(255, 255, 255, 0.55);
     --shape4: linear-gradient(145deg, #dff4ff 0%, #c2e7fb 100%);
 
-    --radius: 8px;
+    --radius: 4px;
+    --radius-surface: 8px;
     --pad: clamp(16px, 2.5vw, 32px);
     --ease: cubic-bezier(0.33, 0, 0.67, 1);
 }
@@ -79,10 +73,11 @@
     --button-bg: rgba(255, 255, 255, 0.06);
     --button-ink: #f5f5f5;
     --surface-hover: rgba(255, 255, 255, 0.08);
-    --control-stroke: #adadad;
+    --control-stroke: #666666;
     --stroke: rgba(255, 255, 255, 0.12);
 
     --brand: #479ef5;
+    --brand-text: #62abf5;
     --brand-fill: #0f6cbd;
     --brand-hover: #115ea3;
     --brand-soft: rgba(71, 158, 245, 0.12);
@@ -92,7 +87,7 @@
     --shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
     --shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
     --shadow-8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
-    --shadow-card: 0 0 2px rgba(0, 0, 0, 0.3), 0 28px 56px -24px rgba(0, 0, 0, 0.7);
+    --shadow-card: 0 0 2px rgba(0, 0, 0, 0.3), 0 8px 16px rgba(0, 0, 0, 0.38);
 
     --shape-border: rgba(255, 255, 255, 0.12);
     --shape-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.8);
@@ -118,10 +113,11 @@
         --button-bg: rgba(255, 255, 255, 0.06);
         --button-ink: #f5f5f5;
         --surface-hover: rgba(255, 255, 255, 0.08);
-        --control-stroke: #adadad;
+        --control-stroke: #666666;
         --stroke: rgba(255, 255, 255, 0.12);
 
         --brand: #479ef5;
+        --brand-text: #62abf5;
         --brand-fill: #0f6cbd;
         --brand-hover: #115ea3;
         --brand-soft: rgba(71, 158, 245, 0.12);
@@ -131,7 +127,7 @@
         --shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
         --shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
         --shadow-8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
-        --shadow-card: 0 0 2px rgba(0, 0, 0, 0.3), 0 28px 56px -24px rgba(0, 0, 0, 0.7);
+        --shadow-card: 0 0 2px rgba(0, 0, 0, 0.3), 0 8px 16px rgba(0, 0, 0, 0.38);
 
         --shape-border: rgba(255, 255, 255, 0.12);
         --shape-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.8);
@@ -250,13 +246,13 @@ button {
     left: 12px;
     z-index: 100;
     padding: 10px 14px;
-    border: 3px solid transparent;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     background: var(--brand-fill);
     color: #ffffff;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), var(--shadow-2);
     font-family: var(--font-sans);
-    font-size: 0.7rem;
+    font-size: 0.875rem;
     font-weight: 600;
     transform: translateY(-200%);
     transition: transform 0.15s var(--ease);
@@ -299,14 +295,15 @@ button {
     width: 48px;
     height: 48px;
     flex: none;
-    border: 3px solid transparent;
-    border-radius: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-surface);
     background: linear-gradient(135deg, #2b88d8 0%, #0f6cbd 58%, #115ea3 100%);
     color: #ffffff;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), var(--shadow-2);
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: 1.05rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1;
 }
 
@@ -314,22 +311,14 @@ button {
     min-width: 0;
 }
 
-.brand-name {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    overflow-wrap: break-word;
-}
-
 .brand-role {
-    margin-top: 3px;
-    color: var(--muted);
+    color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 0.66rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
 }
 
 .controls {
@@ -342,10 +331,10 @@ button {
 
 .control-group {
     display: inline-flex;
-    border: 3px solid transparent;
+    border: 1px solid var(--control-stroke);
     border-radius: var(--radius);
     background: var(--button-bg);
-    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
+    box-shadow: var(--shadow-2);
     overflow: hidden;
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
@@ -359,7 +348,7 @@ button {
     background: transparent;
     color: var(--button-ink);
     font-family: var(--font-sans);
-    font-size: 0.68rem;
+    font-size: 0.875rem;
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
@@ -368,8 +357,7 @@ button {
 }
 
 .control-group button + button {
-    border-left: 3px solid transparent;
-    box-shadow: inset 1px 0 0 var(--control-stroke);
+    border-left: 1px solid var(--control-stroke);
 }
 
 .control-group button:hover:not(:disabled) {
@@ -380,11 +368,14 @@ button {
 .control-group button[aria-pressed='true'] {
     background: var(--brand-fill);
     color: #ffffff;
-    box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.55);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
 }
 
 .control-group button[aria-pressed='true']:hover {
     background: var(--brand-hover);
+    color: #ffffff;
 }
 
 .control-group button:disabled {
@@ -405,13 +396,13 @@ button {
     display: grid;
     place-items: center;
     width: 44px;
-    height: 46px;
+    height: 40px;
     padding: 0;
-    border: 3px solid transparent;
+    border: 1px solid var(--control-stroke);
     border-radius: var(--radius);
     background: var(--button-bg);
     color: var(--button-ink);
-    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
+    box-shadow: var(--shadow-2);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
     cursor: pointer;
@@ -422,12 +413,12 @@ button {
 .theme-button:hover {
     background: var(--surface-hover);
     color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-4);
+    box-shadow: var(--shadow-4);
 }
 
 .theme-button:active {
     background: var(--surface-hover);
-    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
+    box-shadow: var(--shadow-2);
 }
 
 .theme-button svg {
@@ -484,18 +475,18 @@ button {
     min-width: 0;
     max-width: 980px;
     padding: clamp(28px, 4.5vw, 64px);
-    border: 4px solid transparent;
-    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-surface);
     background: var(--card);
     color: var(--card-ink);
-    box-shadow: inset 0 0 0 1px var(--card-border), var(--shadow-card);
+    box-shadow: var(--shadow-card);
     -webkit-backdrop-filter: blur(30px) saturate(140%);
     backdrop-filter: blur(30px) saturate(140%);
 }
 
 .greeting {
     font-family: var(--font-display);
-    font-size: clamp(0.88rem, 1.5vw, 1.15rem);
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.01em;
@@ -518,14 +509,13 @@ button {
     display: inline-block;
     max-width: 100%;
     margin-top: clamp(18px, 2.6vw, 30px);
-    padding: 0.55rem 0.75rem;
-    border: 3px solid transparent;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--brand-border);
     border-radius: 999px;
     background: var(--brand-soft);
-    color: var(--brand);
-    box-shadow: inset 0 0 0 1px var(--brand-border);
+    color: var(--brand-text);
     font-family: var(--font-sans);
-    font-size: clamp(0.58rem, 0.9vw, 0.74rem);
+    font-size: clamp(0.75rem, 0.9vw, 0.875rem);
     font-weight: 600;
     letter-spacing: 0.01em;
     line-height: 1.4;
@@ -540,9 +530,9 @@ button {
 .shape {
     position: absolute;
     display: block;
-    border: 4px solid transparent;
+    border: 1px solid var(--shape-border);
     border-radius: 50%;
-    box-shadow: inset 0 0 0 1px var(--shape-border), var(--shape-shadow);
+    box-shadow: var(--shape-shadow);
     -webkit-backdrop-filter: blur(10px) saturate(120%);
     backdrop-filter: blur(10px) saturate(120%);
 }
@@ -577,7 +567,7 @@ button {
     width: min(16%, 82px);
     aspect-ratio: 1;
     background: var(--shape4);
-    box-shadow: inset 0 0 0 1px var(--shape-border), 0 16px 36px -20px rgba(20, 45, 90, 0.4);
+    box-shadow: var(--shadow-8);
 }
 
 /* Footer ----------------------------------------------------------------- */
@@ -593,7 +583,7 @@ button {
 .copyright {
     color: var(--muted);
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0.01em;
 }
@@ -611,15 +601,15 @@ button {
     align-items: center;
     gap: 7px;
     padding: 9px 13px;
-    border: 3px solid transparent;
+    border: 1px solid var(--control-stroke);
     border-radius: var(--radius);
     background: var(--button-bg);
     color: var(--button-ink);
-    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
+    box-shadow: var(--shadow-2);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
     font-family: var(--font-sans);
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1;
     letter-spacing: 0.01em;
@@ -636,12 +626,12 @@ button {
 .social-button:hover {
     background: var(--surface-hover);
     color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-4);
+    box-shadow: var(--shadow-4);
 }
 
 .social-button:active {
     background: var(--surface-hover);
-    box-shadow: inset 0 0 0 1px var(--control-stroke), var(--shadow-2);
+    box-shadow: var(--shadow-2);
 }
 
 /* Responsive ------------------------------------------------------------- */
@@ -668,7 +658,7 @@ button {
     }
 
     .hero-card {
-        box-shadow: inset 0 0 0 1px var(--card-border), var(--shadow-card);
+        box-shadow: var(--shadow-card);
     }
 
     .page-footer {
@@ -697,27 +687,23 @@ button {
     .brand-mark {
         width: 43px;
         height: 43px;
-        font-size: 1.15rem;
-    }
-
-    .brand-name {
-        font-size: 0.78rem;
+        font-size: 1rem;
     }
 
     .brand-role {
-        font-size: 0.58rem;
+        font-size: 0.875rem;
     }
 
     .control-group button {
         min-width: 38px;
         height: 36px;
         padding: 0 8px;
-        font-size: 0.6rem;
+        font-size: 0.75rem;
     }
 
     .theme-button {
         width: 40px;
-        height: 42px;
+        height: 38px;
     }
 
     .hero {
@@ -726,8 +712,8 @@ button {
 
     .hero-card {
         padding: 24px 20px;
-        border-width: 3px;
-        box-shadow: inset 0 0 0 1px var(--card-border), var(--shadow-card);
+        border-width: 1px;
+        box-shadow: var(--shadow-card);
     }
 
     .title {
@@ -736,12 +722,12 @@ button {
     }
 
     .greeting {
-        font-size: 0.78rem;
+        font-size: 0.875rem;
     }
 
     .tagline {
-        padding: 0.45rem 0.6rem;
-        font-size: 0.54rem;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.75rem;
     }
 
     .page-footer {
@@ -749,7 +735,7 @@ button {
     }
 
     .copyright {
-        font-size: 0.64rem;
+        font-size: 0.75rem;
     }
 
     .socials {
@@ -758,7 +744,7 @@ button {
 
     .social-button {
         padding: 8px 10px;
-        font-size: 0.58rem;
+        font-size: 0.75rem;
     }
 }
 

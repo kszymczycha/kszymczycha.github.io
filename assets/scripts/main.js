@@ -12,11 +12,11 @@
     var translations = {
         en: {
             skip: 'Skip to content',
-            role: 'IT Specialist',
+            role: 'Specialist',
             greeting: "Hi there, I'm Kamil",
             titleRole: 'IT Specialist',
             tagline: 'Systems · networks · support',
-            copyright: '© 2026 Kamil Szymczycha. All rights reserved.',
+            copyright: '© 2026 All rights reserved.',
             language: 'Language',
             textSize: 'Text size',
             fontDown: 'A− — Decrease text size',
@@ -29,11 +29,11 @@
         },
         pl: {
             skip: 'Przejdź do treści',
-            role: 'Specjalista IT',
+            role: 'Specjalista',
             greeting: 'Cześć, jestem Kamil',
             titleRole: 'Specjalista IT',
             tagline: 'Systemy · sieci · wsparcie',
-            copyright: '© 2026 Kamil Szymczycha. Wszystkie prawa zastrzeżone.',
+            copyright: '© 2026 Wszystkie prawa zastrzeżone.',
             language: 'Język',
             textSize: 'Rozmiar tekstu',
             fontDown: 'A− — Zmniejsz rozmiar tekstu',
@@ -129,7 +129,7 @@
 
         var themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) {
-            themeColor.setAttribute('content', nextTheme === 'dark' ? '#0D1821' : '#FFF388');
+            themeColor.setAttribute('content', nextTheme === 'dark' ? '#141414' : '#f3f6fb');
         }
 
         if (persist) storageSet('theme', nextTheme);

@@ -7,7 +7,7 @@
     <meta name="description" id="meta-description" content="Kamil Szymczycha — IT Specialist. Systems, networks and support.">
     <meta name="author" content="Kamil Szymczycha">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#FFF388">
+    <meta name="theme-color" content="#f3f6fb">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kamil Szymczycha">
     <meta property="og:title" content="Kamil Szymczycha — IT Specialist">
@@ -22,7 +22,6 @@
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/icons/icon-32x32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <link rel="preload" href="assets/fonts/LexendMega.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="assets/styles/main.css">
     <script>
         (function () {
@@ -33,7 +32,7 @@
                 document.documentElement.dataset.theme = theme;
 
                 var themeColor = document.querySelector('meta[name="theme-color"]');
-                if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0D1821' : '#FFF388');
+                if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#141414' : '#f3f6fb');
 
                 var font = localStorage.getItem('nb-font');
                 if (font === '0' || font === '2' || font === '3') {
@@ -52,10 +51,9 @@
     <div class="page">
         <header class="topbar">
             <div class="brand">
-                <span class="brand-mark" aria-hidden="true">K</span>
+                <span class="brand-mark" aria-hidden="true">IT</span>
                 <div class="brand-copy">
-                    <p class="brand-name">Kamil Szymczycha</p>
-                    <p class="brand-role" data-i18n="role">IT Specialist</p>
+                    <p class="brand-role" data-i18n="role">Specialist</p>
                 </div>
             </div>
 
@@ -102,7 +100,7 @@
         </main>
 
         <footer class="page-footer">
-            <p class="copyright" data-i18n="copyright">© 2026 Kamil Szymczycha. All rights reserved.</p>
+            <p class="copyright" data-i18n="copyright">© 2026 All rights reserved.</p>
 
             <nav class="socials" aria-label="Contact links" data-i18n-aria="contactLinks">
                 <a class="social-button" href="https://github.com/kszymczycha" target="_blank" rel="noopener noreferrer">
